@@ -16,4 +16,13 @@ public final class Constants {
   public static class OperatorConstants {
     public static final int kDriverControllerPort = 0;
   }
+
+
+public static final int DriverControllerPort= 0; //the port that it is pluged into
+
+public static final int OperatorControllerPort= 1; //the port that it is pluged into
+
+public static final double LOOP_PERIOD_SECONDS = 0;
+
+
 }

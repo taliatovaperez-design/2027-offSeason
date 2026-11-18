@@ -6,7 +6,6 @@ public class IntakeConstants {
     
 public static final TalonFX mainIntakeMotor = new TalonFX(20); //change ID later
 
-public static final double intakeGoSpeed = 12; //change later
+public static final double intakespinSpeed = 12; //change later
 
-public static final double intakeStopSpeed = 0; 
-}
+ }

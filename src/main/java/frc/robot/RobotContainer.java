@@ -10,6 +10,11 @@ import frc.robot.commands.ExampleCommand;
 import frc.robot.subsystems.ExampleSubsystem;
 import frc.robot.subsystems.conveyor.Convayor;
 import frc.robot.subsystems.intake.Intake;
+import frc.robot.subsystems.shooter.Shooter;
+import frc.robot.subsystems.swerve.Swerve;
+
+import java.nio.file.StandardWatchEventKinds;
+
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
@@ -26,12 +31,18 @@ public class RobotContainer {
 
   public static final Convayor CONVEYOR = new Convayor();
   public static final Intake INTAKE = new Intake();
-  
-  
+  public static final Shooter SHOOTER = new Shooter();
+ public static final Swerve SWERVE = new Swerve();
+  // instances of all our subsystems
+
   
   // Replace with CommandPS4Controller or CommandJoystick if needed
-  private final CommandXboxController m_driverController =
-      new CommandXboxController(OperatorConstants.kDriverControllerPort);
+  
+ public static final CommandXboxController driverController = 
+      new CommandXboxController(Constants.DriverControllerPort);
+
+  public static final CommandXboxController operaterController =
+      new CommandXboxController(Constants.OperatorControllerPort);
 
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
   public RobotContainer() {
@@ -53,9 +64,10 @@ public class RobotContainer {
     new Trigger(m_exampleSubsystem::exampleCondition)
         .onTrue(new ExampleCommand(m_exampleSubsystem));
 
-    // Schedule `exampleMethodCommand` when the Xbox controller's B button is pressed,
-    // cancelling on release.
-    m_driverController.b().whileTrue(m_exampleSubsystem.exampleMethodCommand());
+    
+        // Schedule `exampleMethodCommand` when the Xbox controller's B button is pressed,
+        // cancelling on release.
+        driverController.b().whileTrue(m_exampleSubsystem.exampleMethodCommand());
   }
 
   /**
