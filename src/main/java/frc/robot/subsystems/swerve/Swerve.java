@@ -3,21 +3,25 @@ package frc.robot.subsystems.swerve;
 import java.security.PublicKey;
 import java.util.function.DoubleSupplier;
 
+import edu.wpi.first.epilogue.Logged;
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
 import edu.wpi.first.math.kinematics.SwerveDriveKinematics;
 import edu.wpi.first.math.kinematics.SwerveModulePosition;
 import edu.wpi.first.math.kinematics.SwerveModuleState;
 import edu.wpi.first.units.Units;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.FunctionalCommand;
 import edu.wpi.first.wpilibj2.command.StartEndCommand;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants;
 import frc.robot.RobotContainer;
+@Logged
 public class Swerve  extends SubsystemBase {
  
-    /* constracter- Whatever direction the robot is facing at that moment becomes heading 0°,
-    which is what “forward” means for field-relative driving.*/  
+    /* constracter- Whatever direction the robot is facing at that moment becomes heading 0 degrees,
+    which is what "forward" means for field-relative driving.*/  
         public Swerve() {
+                SwerveConstants.m_gyro.enableBoardlevelYawReset(false);
         SwerveConstants.m_gyro.reset();}
 
          public static FunctionalCommand getDriveCommand(
@@ -66,6 +70,11 @@ public class Swerve  extends SubsystemBase {
         SwerveConstants.m_frontRight.setState(moduleStates[1], true);
         SwerveConstants.m_backLeft.setState(moduleStates[2], true);
         SwerveConstants.m_backRight.setState(moduleStates[3], true);
+
+    }
+    @Logged
+    public SwerveModuleState[] getModuleStates(){
+        return new SwerveModuleState[]{SwerveConstants.m_frontLeft.getState(),SwerveConstants.m_frontRight.getState(),SwerveConstants.m_backLeft.getState(),SwerveConstants.m_backRight.getState()};
     }
 
 
@@ -81,6 +90,15 @@ public class Swerve  extends SubsystemBase {
                         SwerveConstants.m_backLeft.getPosition(),
                         SwerveConstants.m_backRight.getPosition()
                 });
+    }
+
+    // runs every loop (20ms) automatically - puts each module's numbers on SmartDashboard
+    @Override
+    public void periodic() {
+        SwerveConstants.m_frontLeft.updateDashboard();
+        SwerveConstants.m_frontRight.updateDashboard();
+        SwerveConstants.m_backLeft.updateDashboard();
+        SwerveConstants.m_backRight.updateDashboard();
     }
 
     public static void stopDrive() {

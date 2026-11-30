@@ -15,10 +15,14 @@ import frc.robot.subsystems.intake.IntakeCommands;
 import frc.robot.subsystems.shooter.Shooter;
 import frc.robot.subsystems.shooter.ShooterCommands;
 import frc.robot.subsystems.swerve.Swerve;
+import frc.robot.subsystems.swerve.SwerveConstants;
 
 import java.nio.file.StandardWatchEventKinds;
 
+import edu.wpi.first.epilogue.Logged;
+import edu.wpi.first.units.Units;
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 
@@ -28,6 +32,7 @@ import edu.wpi.first.wpilibj2.command.button.Trigger;
  * periodic methods (other than the scheduler calls). Instead, the structure of the robot (including
  * subsystems, commands, and trigger mappings) should be declared here.
  */
+@Logged
 public class RobotContainer {
   // The robot's subsystems and commands are defined here...
   private final ExampleSubsystem m_exampleSubsystem = new ExampleSubsystem();
@@ -37,6 +42,10 @@ public class RobotContainer {
   public static final Shooter SHOOTER = new Shooter();
  public static final Swerve SWERVE = new Swerve();
   // instances of all our subsystems
+
+  public double gyroAngle(){
+    return SwerveConstants.m_gyro.getRotation2d().getDegrees();
+  }
 
   
   // Replace with CommandPS4Controller or CommandJoystick if needed
@@ -74,9 +83,27 @@ public class RobotContainer {
         driverController.y().whileTrue(ConveyorCommands.forwardsConveyor());
         driverController.a().whileTrue(ShooterCommands.startShooter());
         driverController.b().whileTrue(IntakeCommands.startIntake());
+        driverController.rightBumper().onTrue(Commands.runOnce(SwerveConstants.m_gyro::reset).ignoringDisable(true));
+        driverController.leftBumper().whileTrue(ShooterCommands.startShooter().alongWith(ConveyorCommands.otherWayConveyor()));
+       //shooter stuff
+       /*  operaterController.x().whileFalse(ShooterCommands.hubTill75());
+        operaterController.a().whileTrue(ShooterCommands.driverstationTill());
+        operaterController.b().whileTrue(ShooterCommands.halfwaypoint());
+        operaterController.y().whileTrue(ShooterCommands.idkfornow()); */
+
+
+
+        // somthing is wrong with forwards convayor
         
-        
+         SWERVE.setDefaultCommand(Swerve.getDriveCommand(
+                        () -> -driverController.getLeftY() * SwerveConstants.MAX_VELOCITY.in(Units.MetersPerSecond) / 2.5,
+                        () -> -driverController.getLeftX() * SwerveConstants.MAX_VELOCITY.in(Units.MetersPerSecond) / 2.5,
+                        () -> -driverController.getRightX() * SwerveConstants.MAX_ANGULAR_VELOCITY.in(Units.RadiansPerSecond) /3.3,
+                        true
+                )
+        );
   }
+  
   /**
    * Use this to pass the autonomous command to the main {@link Robot} class.
    *

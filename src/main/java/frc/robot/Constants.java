@@ -18,11 +18,11 @@ public final class Constants {
   }
 
 
-public static final int DriverControllerPort= 0; //the port that it is pluged into
+public static final int driverControllerPort= 0; //the port that it is pluged into
 
-public static final int OperatorControllerPort= 1; //the port that it is pluged into
+public static final int operatorControllerPort= 1; //the port that it is pluged into
 
-public static final double LOOP_PERIOD_SECONDS = 0;
+public static final double LOOP_PERIOD_SECONDS = 0.02;
 
 
 }

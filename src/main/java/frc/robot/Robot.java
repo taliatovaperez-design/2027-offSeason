@@ -4,19 +4,30 @@
 
 package frc.robot;
 
+import edu.wpi.first.epilogue.Epilogue;
+import edu.wpi.first.epilogue.Logged;
 import edu.wpi.first.wpilibj.TimedRobot;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
+import frc.robot.subsystems.swerve.SwerveConstants;
+import frc.robot.subsystems.swerve.SwerveModule;
 
 /**
  * The methods in this class are called automatically corresponding to each mode, as described in
  * the TimedRobot documentation. If you change the name of this class or the package after creating
  * this project, you must also update the Main.java file in the project.
  */
+@Logged
 public class Robot extends TimedRobot {
   private Command m_autonomousCommand;
 
   private final RobotContainer m_robotContainer;
+
+  private final SwerveModule frontLeft = SwerveConstants.m_frontLeft;
+  private final SwerveModule frontRight = SwerveConstants.m_frontRight;
+  private final SwerveModule backLeft = SwerveConstants.m_backLeft;
+  private final SwerveModule backRight = SwerveConstants.m_backRight;
+  
 
   /**
    * This function is run when the robot is first started up and should be used for any
@@ -26,6 +37,8 @@ public class Robot extends TimedRobot {
     // Instantiate our RobotContainer.  This will perform all our button bindings, and put our
     // autonomous chooser on the dashboard.
     m_robotContainer = new RobotContainer();
+    Epilogue.bind(this);
+
   }
 
   /**

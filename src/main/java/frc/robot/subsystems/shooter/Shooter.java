@@ -13,7 +13,7 @@ public class Shooter extends SubsystemBase{
 
     public Shooter() {
         TalonFXConfiguration config = new TalonFXConfiguration();
-        config.Slot0.kS = ShooterConstants.kS;
+        config.Slot0.kS = ShooterConstants.kS; 
         config.Slot0.kV = ShooterConstants.kV;
         config.Slot0.kP = ShooterConstants.kP;
         ShooterConstants.mainShooterMotor.getConfigurator().apply(config);
@@ -23,9 +23,7 @@ public class Shooter extends SubsystemBase{
         ShooterConstants.mainShooterMotor.setControl(velocityRequest.withVelocity(rps));
     }
 
-    public static void stopShooter() {
-        ShooterConstants.mainShooterMotor.setControl(new VoltageOut(0));
-    }
+
 
      public static void shooterSetSpeed(double shooterSpeed){
         ShooterConstants.mainShooterMotor.set(shooterSpeed);

@@ -8,10 +8,10 @@ public class ConveyorCommands {
 public static StartEndCommand forwardsConveyor(){
 // starrEndCommand is a command that just has OnExecute and OnEnd
     return new StartEndCommand(
-    () ->  Convayor.conveyorSetSpeed(ConveyorConstants.forwardConveyorSpeed),
+    () -> Convayor.conveyorSetSpeed(ConveyorConstants.forwardsConveyorSpeed),
     () -> Convayor.conveyorSetSpeed(0),
-        RobotContainer.CONVEYOR //instance of the Convayor class
-    );
+     RobotContainer.CONVEYOR //instance of the Convayor class
+    ); 
 }
 
 public static StartEndCommand otherWayConveyor(){
@@ -19,7 +19,7 @@ public static StartEndCommand otherWayConveyor(){
     return new StartEndCommand(
     () ->  Convayor.conveyorSetSpeed(ConveyorConstants.oppisetConveyorSpeed),
     () ->  Convayor.conveyorSetSpeed(0),
-   RobotContainer.CONVEYOR
+     RobotContainer.CONVEYOR
     
     );
 } 
