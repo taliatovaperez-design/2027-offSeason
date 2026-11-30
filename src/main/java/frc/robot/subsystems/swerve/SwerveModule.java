@@ -17,7 +17,7 @@ import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import static com.ctre.phoenix6.signals.SensorDirectionValue.Clockwise_Positive;
-public class swerveModule {
+public class SwerveModule{
       public final int moduleNumber;
 
     private final TalonFX driveMotor;
@@ -36,11 +36,11 @@ public class swerveModule {
     //  Remembers the last angle we told the wheel to point at. (It’s not final, so it changes over time.
     private Angle lastAngle;
 
-    public void SwerveModule(int moduleNumber, int driveMotorID, int angleMotorID, int canCoderID, double canCoderOffsetDegrees) {
+    public SwerveModule(int moduleNumber, int driveMotorID, int angleMotorID, int canCoderID, double canCoderOffsetDegrees) {
         this.moduleNumber = moduleNumber;
 
         driveMotor = new TalonFX(driveMotorID);
-        SimpleMotorFeedforward driveFeedforward = new SimpleMotorFeedforward(SwerveConstants.DRIVE_KS, SwerveConstants.DRIVE_KV, SwerveConstants.DRIVE_KA);
+        SimpleMotorFeedforward driveFeedforward = new SimpleMotorFeedforward(SwerveConstants.DRIVE_S, SwerveConstants.DRIVE_V, SwerveConstants.DRIVE_A);
 
         //change this since we changed it to a kraken
         angleMotor = new SparkMax(angleMotorID, MotorType.kBrushless);
@@ -83,14 +83,6 @@ public class swerveModule {
                     state.speedMetersPerSecond
                             / SwerveConstants.MAX_VELOCITY.in(Units.MetersPerSecond);
 
-            System.out.println("percentOutput=" + percentOutput);
-
-            System.out.println(
-                    " targetAngle=" + state.angle.getDegrees() +
-                            " targetSpeed=" + state.speedMetersPerSecond
-            );
-
-
             driveMotor.set(percentOutput);
         }// you a closed loop!!!!!!!!!!
 
@@ -112,7 +104,7 @@ public class swerveModule {
 //            );
 //        }
 
-        // angle= type anle=name math.abs=absolute state state= the state that its in speedMetersPerSecond=how fast wheel need go
+        // angle= type angle=name math.abs=absolute state state= the state that its in speedMetersPerSecond=how fast wheel need go
         //the max speed with units *0.01 // this is a bool question
         Angle angle = Math.abs(state.speedMetersPerSecond) <= SwerveConstants.MAX_VELOCITY.in(Units.MetersPerSecond) * 0.01
               /*iftrue */  ? lastAngle //keep last angle
@@ -210,3 +202,4 @@ public SwerveModuleState getState() {
 
     }
 }
+

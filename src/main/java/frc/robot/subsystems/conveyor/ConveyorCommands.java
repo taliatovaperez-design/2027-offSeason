@@ -5,7 +5,7 @@ import frc.robot.RobotContainer;
 
 public class ConveyorCommands {
     
-public StartEndCommand forwardsConveyor(){
+public static StartEndCommand forwardsConveyor(){
 // starrEndCommand is a command that just has OnExecute and OnEnd
     return new StartEndCommand(
     () ->  Convayor.conveyorSetSpeed(ConveyorConstants.forwardConveyorSpeed),
@@ -14,7 +14,7 @@ public StartEndCommand forwardsConveyor(){
     );
 }
 
-public StartEndCommand otherWayConveyor(){
+public static StartEndCommand otherWayConveyor(){
 // starrEndCommand is a command that just has OnExecute and OnEnd
     return new StartEndCommand(
     () ->  Convayor.conveyorSetSpeed(ConveyorConstants.oppisetConveyorSpeed),

@@ -7,14 +7,15 @@ import frc.robot.subsystems.conveyor.ConveyorConstants;
 
 public class ShooterCommands {
 
-    public StartEndCommand startShooter(){
-       // starrEndCommand is a command that just has OnExecute and OnEnd
-        return new StartEndCommand(
-            () -> Shooter.shooterSetSpeed(ShooterConstants.spinShooterSpeed),
-            () -> Shooter.shooterSetSpeed(0),
-                RobotContainer.SHOOTER
-             );
-         } 
+        public static StartEndCommand startShooter(){
+               // starrEndCommand is a command that just has OnExecute and OnEnd
+         return new StartEndCommand(
+    () -> Shooter.shooterSetVelocity(ShooterConstants.spinShooterSpeed),
+    () -> Shooter.shooterSetVelocity(0),
+    RobotContainer.SHOOTER
+    );}
+
+
         }
     
   

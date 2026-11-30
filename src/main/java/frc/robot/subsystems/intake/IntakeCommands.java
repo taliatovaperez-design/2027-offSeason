@@ -7,7 +7,7 @@ import frc.robot.subsystems.conveyor.ConveyorConstants;
 
 public class IntakeCommands {
    
-    public StartEndCommand startIntake(){
+    public static StartEndCommand startIntake(){
 // starrEndCommand is a command that just has OnExecute and OnEnd
     return new StartEndCommand(
     () ->  Intake.intakeSetSpeed(IntakeConstants.intakespinSpeed),

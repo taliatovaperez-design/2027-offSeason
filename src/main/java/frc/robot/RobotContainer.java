@@ -9,8 +9,11 @@ import frc.robot.commands.Autos;
 import frc.robot.commands.ExampleCommand;
 import frc.robot.subsystems.ExampleSubsystem;
 import frc.robot.subsystems.conveyor.Convayor;
+import frc.robot.subsystems.conveyor.ConveyorCommands;
 import frc.robot.subsystems.intake.Intake;
+import frc.robot.subsystems.intake.IntakeCommands;
 import frc.robot.subsystems.shooter.Shooter;
+import frc.robot.subsystems.shooter.ShooterCommands;
 import frc.robot.subsystems.swerve.Swerve;
 
 import java.nio.file.StandardWatchEventKinds;
@@ -39,10 +42,10 @@ public class RobotContainer {
   // Replace with CommandPS4Controller or CommandJoystick if needed
   
  public static final CommandXboxController driverController = 
-      new CommandXboxController(Constants.DriverControllerPort);
+      new CommandXboxController(Constants.driverControllerPort);
 
   public static final CommandXboxController operaterController =
-      new CommandXboxController(Constants.OperatorControllerPort);
+      new CommandXboxController(Constants.operatorControllerPort);
 
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
   public RobotContainer() {
@@ -65,11 +68,15 @@ public class RobotContainer {
         .onTrue(new ExampleCommand(m_exampleSubsystem));
 
     
-        // Schedule `exampleMethodCommand` when the Xbox controller's B button is pressed,
-        // cancelling on release.
-        driverController.b().whileTrue(m_exampleSubsystem.exampleMethodCommand());
+        driverController.leftTrigger().whileTrue(IntakeCommands.startIntake().alongWith(ConveyorCommands.forwardsConveyor()));
+        driverController.rightTrigger().whileTrue(IntakeCommands.startIntake().alongWith(ConveyorCommands.otherWayConveyor().alongWith(ShooterCommands.startShooter())));
+        driverController.x().whileTrue(ConveyorCommands.otherWayConveyor());
+        driverController.y().whileTrue(ConveyorCommands.forwardsConveyor());
+        driverController.a().whileTrue(ShooterCommands.startShooter());
+        driverController.b().whileTrue(IntakeCommands.startIntake());
+        
+        
   }
-
   /**
    * Use this to pass the autonomous command to the main {@link Robot} class.
    *
